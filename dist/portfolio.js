@@ -1,1 +1,1 @@
-document.querySelector('#copy-portfolio').addEventListener('click',async()=>{const s=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(location.origin+'/');s.textContent='Link copied.'}catch{s.textContent='Copy the address from your browser.'}});
+const y=document.querySelector('#year');if(y)y.textContent=new Date().getFullYear();
