@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Full Index — Projects &amp; Case Studies · Sandesh Joshi</title>
+<meta name="description" content="Nine engineering builds by Sandesh Joshi — insurance claims platform, source-grounded AI research tool, field-operations workspace, vehicle accident detection with ML, IoT agriculture, and more. Expanded case studies with real architecture.">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="canonical" href="https://sandesh-joshi-portfolio.onrender.com/work.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sandesh Joshi — Portfolio">
+<meta property="og:title" content="The Full Index — Sandesh Joshi's engineering builds">
+<meta property="og:description" content="Nine builds, expanded case studies: problem, architecture, decisions, challenges. Live demos and source where they exist.">
+<meta property="og:url" content="https://sandesh-joshi-portfolio.onrender.com/work.html">
+<meta property="og:image" content="https://sandesh-joshi-portfolio.onrender.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Full Index — Sandesh Joshi's engineering builds">
+<meta name="twitter:image" content="https://sandesh-joshi-portfolio.onrender.com/og-image.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="dots">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/#top" aria-label="Sandesh Joshi — home">Sandesh Joshi <b>P/E/·I</b></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/#profile">Profile</a>
+      <a href="/work.html" class="active" aria-current="location">Work</a>
+      <a href="/#research">Research</a>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="cv-chip" href="/media/Sandesh-Joshi-CV.pdf" target="_blank" rel="noopener">CV ↓</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <nav aria-label="Mobile">
+    <a href="/#profile">Profile <small>01</small></a>
+    <a href="/work.html">Work — full index <small>02</small></a>
+    <a href="/#research">Research <small>03</small></a>
+    <a href="/#capabilities">Capabilities <small>04</small></a>
+    <a href="/#journey">Journey <small>05</small></a>
+    <a href="/#contact">Contact <small>06</small></a>
+  </nav>
+  <div class="drawer-cv"><a href="/media/Sandesh-Joshi-CV.pdf" target="_blank" rel="noopener">DOWNLOAD CV ↓</a></div>
+</div>
+
+<main id="main">
+<section class="work-hero" aria-label="Work index introduction">
+  <div class="shell">
+    <p class="work-crumb rev"><a href="/">SANDESH JOSHI</a> <span aria-hidden="true">→</span> THE FULL INDEX</p>
+    <h1 class="sec-title rev" style="--d:.06s">Every build, <i>on the record.</i></h1>
+    <p class="sec-note rev" style="--d:.12s;margin-top:18px">Nine case studies — each with the problem, the architecture, the calls I made and the trade-offs I accepted. <b>Live links open running software; everything else links to source.</b></p>
+    <div class="filters rev" role="group" aria-label="Filter projects by discipline" style="margin-top:34px">
+      <button class="chip" data-filter="all" aria-pressed="true">All <span aria-hidden="true">·</span> 9</button>
+      <button class="chip" data-filter="ai" aria-pressed="false">AI &amp; Machine Learning</button>
+      <button class="chip" data-filter="software" aria-pressed="false">Software &amp; Backend</button>
+      <button class="chip" data-filter="iot" aria-pressed="false">IoT &amp; Embedded</button>
+      <span class="filter-count" id="filter-count" aria-live="polite">SHOWING 9 / 9</span>
+    </div>
+  </div>
+</section>
+
+<div class="shell" id="case-list">
+
+  <!-- ClaimDesk -->
+  <article class="case-detail" id="claimdesk" data-cat="software">
+    <div class="case">
+      <div class="case-copy">
+        <div class="case-head"><span class="case-index">C—01 / PLATFORM</span><h2 class="case-title">ClaimDesk</h2><span class="status status-live">Live demo</span></div>
+        <p class="case-problem">Insurance claim journeys scatter across email threads, PDFs and phone calls — and nobody can see where a claim actually stands.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>An independent multi-line claims portal concept, modelled on a real insurer's public claims journey (ADNIC) and built end-to-end by me as a public portfolio demo on <b>fictional policies, customers and documents</b>. Four portals — client, claims officer, service desk, administrator — with cross-portal handoffs and a simulated garage partner.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p>A TypeScript authentication module, a JavaScript workflow engine and the browser UI packaged into a <b>Cloudflare Worker</b>, with hosted data in D1 SQL. Local dev runs the same Worker over in-memory SQLite; the Render demo runs the identical server with temporary, resettable data.</p></div>
+          <div class="case-block"><h4>KEY DECISIONS</h4><ul>
+            <li>Session tokens <b>hashed before storage</b>, eight-hour expiry, invalidated on sign-out or account switch.</li>
+            <li>Role derived <b>server-side from the session</b> — every mutation and attachment download re-checked; clients only ever receive projected fields.</li>
+            <li><b>Revision-based compare-and-swap writes</b> so concurrent edits can't silently overwrite each other.</li>
+            <li>Repeated submission keys return the <b>original claim</b> — duplicate protection by design.</li>
+            <li>Audit export CSV is <b>formula-escaped</b>; money handled in integer fils.</li>
+          </ul></div>
+          <div class="case-block"><h4>CHALLENGES SOLVED</h4><ul>
+            <li>Simulated partner dispatch fails on purpose on first attempt — <b>concurrent retries must commit exactly one recovery event</b> and two dispatch log entries; enforced by tests.</li>
+            <li>Staff-only notes had to be <b>stripped server-side</b> from client projections, never merely hidden.</li>
+            <li>First-review SLAs (4h urgent / 12h high / 24h standard) made visible to admins without leaking client data.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">TypeScript</span><span class="meta-chip">JavaScript</span><span class="meta-chip">Cloudflare Workers</span><span class="meta-chip">D1 SQL</span><span class="meta-chip">SQLite</span><span class="meta-chip">RBAC</span></div>
+        <div class="case-links"><a class="ext-target" href="https://claimdesk-sandesh.onrender.com/" target="_blank" rel="noopener">Open live demo</a><a class="ext-target" href="https://github.com/sandesh1664/ClaimDesk" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+      <div class="case-visual-col">
+        <div class="minwin" aria-hidden="true">
+          <div class="minwin-bar"><i></i><i></i><i></i><span>CLAIM / TR-1049 — OFFICER VIEW</span></div>
+          <div class="minwin-body">
+            <small>Travel claim · sample case</small>
+            <strong>Lost baggage — in review</strong>
+            <div class="step"><b>01</b>Claim submitted<em class="ok">COMPLETE</em></div>
+            <div class="step"><b>02</b>Evidence reviewed<em class="ok">COMPLETE</em></div>
+            <div class="step"><b>03</b>Garage / partner dispatch<em class="rev">RETRY → OK</em></div>
+            <div class="step"><b>04</b>Examiner decision<em class="wait">4H TARGET</em></div>
+          </div>
+        </div>
+        <p class="sec-note" style="max-width:100%">Demo accounts are printed on the sign-in screen by design — the sample login code is intentionally public; the data is sandboxed and reset on restart.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- EvidenceAI -->
+  <article class="case-detail" id="evidenceai" data-cat="ai software">
+    <div class="case">
+      <div class="case-copy" style="order:2">
+        <div class="case-head"><span class="case-index">C—02 / APPLIED AI</span><h2 class="case-title">EvidenceAI</h2><span class="status status-dev">In development</span></div>
+        <p class="case-problem">AI answers are only useful if you can trace exactly where every sentence came from.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>A private document-research platform I designed and built — Next.js frontend, FastAPI backend, PostgreSQL with <b>pgvector</b> retrieval. It connects workspace-scoped documents, semantic search, inspectable source quotations and saved research conversations.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p><b>apps/web</b> — Next.js / TypeScript / Tailwind. <b>apps/api</b> — Python, FastAPI, synchronous SQLAlchemy, Psycopg 3, Alembic migrations. PostgreSQL 17 + pgvector via Docker Compose. Gemini REST adapters are <b>contract-tested offline</b>; live use requires explicit backend opt-ins and document-transfer authorization.</p></div>
+          <div class="case-block"><h4>KEY DECISIONS</h4><ul>
+            <li>Answers are <b>exact extractive quotations</b> with page references — no semantic truth guarantee, by design.</li>
+            <li>Retrieval is <b>profile-isolated and workspace-filtered</b>; identity comes from verified signup + RBAC.</li>
+            <li>The fake embedding path exists only as an <b>offline lexical test double</b> — never in live paths.</li>
+            <li>An honest status table is published in the README — <b>production acceptance is marked BLOCKED</b> until security/hosting requirements are met.</li>
+          </ul></div>
+          <div class="case-block"><h4>CHALLENGES — STATED OPENLY</h4><ul>
+            <li>Multilingual (English/Nepali) semantic quality is <b>not yet verified</b>.</li>
+            <li>PDF tables, OCR and multimodal understanding remain <b>incomplete</b> — text layout only.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">FastAPI</span><span class="meta-chip">Next.js</span><span class="meta-chip">TypeScript</span><span class="meta-chip">PostgreSQL 17</span><span class="meta-chip">pgvector</span><span class="meta-chip">SQLAlchemy</span><span class="meta-chip">Alembic</span></div>
+        <div class="case-links"><a class="ext-target" href="https://github.com/sandesh1664/EvidenceAI" target="_blank" rel="noopener">Explore source</a></div>
+      </div>
+      <div class="case-visual-col" style="order:1">
+        <div class="pipe" aria-hidden="true">
+          <div class="pipe-track">
+            <div class="pipe-row"><b>Question</b><span>“What does clause 4.2 actually obligate?”</span></div>
+            <div class="pipe-row"><b>Retrieve</b><span>pgvector · workspace-filtered · paged</span></div>
+            <div class="pipe-row"><b>Cite</b><span>exact extracts · page references</span></div>
+            <div class="pipe-row"><b>Answer</b><span>grounded in source material only</span></div>
+          </div>
+          <p class="pipe-foot"><em>NO SEMANTIC TRUTH GUARANTEE</em> — traceable by design</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Accident Detection -->
+  <article class="case-detail" id="accident-detection" data-cat="iot ai">
+    <div class="case">
+      <div class="case-copy">
+        <div class="case-head"><span class="case-index">C—03 / IoT + ML</span><h2 class="case-title">Accident Detection System</h2><span class="status status-night">Final-year project</span></div>
+        <p class="case-problem">Every minute between a crash and a call is a minute that decides outcomes.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>My <b>final-year engineering project</b> at Pokhara University: a vehicle accident detection and management system with real-time monitoring, alert notifications and organizational management. I built the hardware signal chain, the backend and the ML service; later contributed ML and software to the related NIC vehicle-tracking effort with <b>geofenced emergency alerts</b>.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p>Three components: <b>backend</b> — Bun runtime, Express.js, Prisma ORM, PostgreSQL, WebSocket for real-time state, Twilio SMS, JWT auth. <b>frontend</b> — Next.js 16 / React 19 realtime dashboard with NextAuth, Tailwind, Leaflet/Mapbox maps and Recharts. <b>ML microservice</b> — FastAPI with an XGBoost accident-prediction model over NumPy/scikit-learn features.</p></div>
+          <div class="case-block"><h4>HARDWARE LINEAGE</h4><ul>
+            <li><b>ESP8266 + MPU6050</b> — impact detection from accelerometer/gyro signatures.</li>
+            <li><b>GPS NEO-6M</b> — crash coordinates streamed for location tracking.</li>
+            <li>Embedded C/C++ firmware; earlier edition stored data via Node.js + MongoDB with a Leaflet map.</li>
+          </ul></div>
+          <div class="case-block"><h4>WHY IT MATTERS</h4><p>The published research paper R—01 (ensemble gradient boosting for road-accident detection) grew from this engineering thread — the project and the paper test the same idea at different layers: <b>sensor → model → alert</b>.</p></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">ESP8266</span><span class="meta-chip">MPU6050</span><span class="meta-chip">GPS NEO-6M</span><span class="meta-chip">Embedded C/C++</span><span class="meta-chip">Bun</span><span class="meta-chip">Express</span><span class="meta-chip">Prisma</span><span class="meta-chip">PostgreSQL</span><span class="meta-chip">Next.js 16</span><span class="meta-chip">React 19</span><span class="meta-chip">WebSocket</span><span class="meta-chip">Twilio</span><span class="meta-chip">XGBoost</span><span class="meta-chip">FastAPI</span></div>
+        <div class="case-links"><a class="ext-target" href="https://github.com/sandesh1664/accident-detection-system" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+      <div class="case-visual-col">
+        <div class="antenna" aria-hidden="true">
+          <svg viewBox="0 0 560 236" role="img" aria-label="Signal chain diagram: sensors to microcontroller to cloud model to alert">
+            <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b0502e"/></marker></defs>
+            <g fill="none" stroke="#b0502e" stroke-width="1.4">
+              <path class="flow" d="M148 74 H 208" marker-end="url(#arr)"/>
+              <path class="flow" d="M148 160 H 208" marker-end="url(#arr)"/>
+              <path class="flow" d="M330 118 H 390" marker-end="url(#arr)"/>
+              <path class="flow" d="M470 118 H 500 Q 508 118 508 110 V 96" marker-end="url(#arr)"/>
+            </g>
+            <g>
+              <rect x="28" y="52" width="120" height="44" fill="#f3f1ea" stroke="#101613"/><text x="88" y="70" text-anchor="middle" class="nodelabel">MPU6050</text><text x="88" y="84" text-anchor="middle" class="nodesub">accel · gyro</text>
+              <rect x="28" y="138" width="120" height="44" fill="#f3f1ea" stroke="#101613"/><text x="88" y="156" text-anchor="middle" class="nodelabel">GPS NEO-6M</text><text x="88" y="170" text-anchor="middle" class="nodesub">coordinates</text>
+              <rect x="208" y="94" width="122" height="50" fill="#c8f04a" stroke="#101613"/><text x="269" y="114" text-anchor="middle" class="nodelabel">ESP8266</text><text x="269" y="130" text-anchor="middle" class="nodesub">embedded C/C++</text>
+              <rect x="390" y="94" width="80" height="50" fill="#f3f1ea" stroke="#101613"/><text x="430" y="114" text-anchor="middle" class="nodelabel">CLOUD</text><text x="430" y="130" text-anchor="middle" class="nodesub">FastAPI · XGB</text>
+              <rect x="478" y="40" width="74" height="52" fill="#101613"/><text x="515" y="60" text-anchor="middle" class="nodelabel" style="fill:#c8f04a">ALERT</text><text x="515" y="76" text-anchor="middle" class="nodesub" style="fill:#a9b3a8">SMS · map</text>
+            </g>
+            <text x="28" y="222" class="nodesub">DETECT → LOCATE → PREDICT → NOTIFY</text>
+            <text x="532" y="222" text-anchor="end" class="nodesub">FIG. C-03</text>
+          </svg>
+          <div class="antenna-cap"><span>HARDWARE + ML SIGNAL CHAIN</span><span>FINAL-YEAR BUILD</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- SiteProof -->
+  <article class="case-detail" id="siteproof" data-cat="software">
+    <div class="case">
+      <div class="case-copy" style="order:2">
+        <div class="case-head"><span class="case-index">C—04 / FIELD OPERATIONS</span><h2 class="case-title">SiteProof UAE</h2><span class="status status-live">Live backend</span></div>
+        <p class="case-problem">Field teams prove their work with photos, approvals and paperwork — usually lost in chat threads.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>A full-stack service-delivery workspace I built for maintenance, CCTV and IT-installation teams in Dubai and Abu Dhabi. Jobs tracked from site visit to evidence collection, scope-change approval and client sign-off.</p></div>
+          <div class="case-block"><h4>PRODUCT SURFACE</h4><ul>
+            <li><b>Five-stage work-order board</b> + compact register with task progress, assignees and scope values.</li>
+            <li>Dedicated <b>approval desk, evidence inspector</b>, client records and assignment dialogs.</li>
+            <li>Command search (<b>⌘K</b>), region/status filters, navigable seven-day dispatch calendar.</li>
+            <li>Delivery workspace with lifecycle stepper, readiness checks, <b>scope-change control</b> and activity log.</li>
+            <li>Client handover portal with a <b>printable service record</b>.</li>
+          </ul></div>
+          <div class="case-block"><h4>ARCHITECTURE &amp; DECISIONS</h4><ul>
+            <li><b>Cloudflare Worker + D1 SQL</b> with an isolated database-backed workspace for every visitor.</li>
+            <li>Original Node edition: <b>zero npm dependencies</b>, persistent SQLite, seeded illustrative jobs.</li>
+            <li>The regional service schematic is labelled as a schematic — <b>not GPS tracking</b>.</li>
+            <li>Responsive layouts <b>verified in a 390px viewport</b> during development.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">JavaScript</span><span class="meta-chip">TypeScript</span><span class="meta-chip">Cloudflare Workers</span><span class="meta-chip">D1 SQL</span><span class="meta-chip">Node.js</span><span class="meta-chip">Zero-dependency</span></div>
+        <div class="case-links"><a class="ext-target" href="https://siteproof-uae-sandesh.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">Open project</a><a class="ext-target" href="https://github.com/sandesh1664/SiteProof-UAE" target="_blank" rel="noopener">Source</a></div>
+      </div>
+      <div class="case-visual-col" style="order:1">
+        <a class="shot" href="https://siteproof-uae-sandesh.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">
+          <img src="/screens/siteproof.png" alt="SiteProof operations dashboard interface showing the work-order board" loading="lazy" width="1348" height="926">
+          <span>VIEW INTERFACE ↗</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ApplyRoute -->
+  <article class="case-detail" id="applyroute" data-cat="software">
+    <div class="case">
+      <div class="case-copy">
+        <div class="case-head"><span class="case-index">C—05 / CAREER OPS</span><h2 class="case-title">ApplyRoute UAE</h2><span class="status status-live">Live app</span></div>
+        <p class="case-problem">Job hunting is a pipeline problem — and most people manage it in a spreadsheet that forgets.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>A full-stack career workspace I built for job seekers in Dubai and Abu Dhabi, organizing everything between discovering an opportunity and receiving an offer: momentum overview, searchable table, pipeline board, visit itinerary and a message studio for follow-ups.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p>React 19 + TypeScript UI; <b>Vinext</b> implementing the Next.js App Router API on Vite; TypeScript request handlers in a <b>Cloudflare Worker</b>; D1 (SQLite) with <b>Drizzle ORM and committed SQL migrations</b>; Zod schemas shared across UI and API; Node test runner with <b>Miniflare integration tests</b> against an isolated D1 database.</p></div>
+          <div class="case-block"><h4>KEY DECISIONS</h4><ul>
+            <li>User IDs are <b>never accepted from browser payloads</b> — identity is request-scoped.</li>
+            <li>Itinerary reordering is <b>atomic</b>; activity entries are written in the same database batch as mutations.</li>
+            <li>The anonymous preview uses fictional data in memory, <b>never calls write endpoints and never pretends to sync</b>.</li>
+            <li>Backward-compatible import of v1 localStorage backups; JSON backup/restore and safe CSV export.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">React 19</span><span class="meta-chip">TypeScript</span><span class="meta-chip">Vite</span><span class="meta-chip">Cloudflare Workers</span><span class="meta-chip">Drizzle ORM</span><span class="meta-chip">D1 SQL</span><span class="meta-chip">Zod</span></div>
+        <div class="case-links"><a class="ext-target" href="https://applyroute-uae-sandesh.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">Open project</a><a class="ext-target" href="https://github.com/sandesh1664/ApplyRoute-UAE" target="_blank" rel="noopener">Source</a></div>
+      </div>
+      <div class="case-visual-col">
+        <a class="shot" href="https://applyroute-uae-sandesh.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">
+          <img src="/screens/applyroute.png" alt="ApplyRoute application tracking workspace interface" loading="lazy" width="1348" height="926">
+          <span>VIEW INTERFACE ↗</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- QuoteClear -->
+  <article class="case-detail" id="quoteclear" data-cat="software">
+    <div class="case">
+      <div class="case-copy" style="order:2">
+        <div class="case-head"><span class="case-index">C—06 / PROCUREMENT</span><h2 class="case-title">QuoteClear UAE</h2><span class="status status-dev">Frontend demo</span></div>
+        <p class="case-problem">A quotation's headline number hides warranty gaps, exclusions and unanswered questions.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>“Clarity before commitment.” A full-stack quotation-comparison workspace I built for UAE residents and small businesses: compare the <b>complete price</b> of the same job across providers, retain source documents, track unanswered questions and record what was actually paid.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p>React 19 + Vite UI; <b>Python 3.12 FastAPI</b> with Pydantic and SQLAlchemy; PostgreSQL in Docker with Alembic migrations; PDF extraction via <b>pypdf in a resource-limited subprocess</b> behind a durable SQL worker queue; ReportLab reports; Docker Compose + Nginx with pinned lockfiles.</p></div>
+          <div class="case-block"><h4>KEY DECISIONS</h4><ul>
+            <li><b>Argon2 password hashing</b> with revocable HttpOnly server sessions.</li>
+            <li>Money in <b>integer fils</b>; half-up tax mirrored in frontend and backend, covered by tests.</li>
+            <li>Totals confirm only when <b>every cost is priced or included, reviewed, and tax-treated</b>.</li>
+            <li>Attachments stored with <b>SHA-256 hashes</b> and authenticated downloads.</li>
+            <li>Extracted amounts must pass <b>source-reference validation</b> — the excerpt must actually occur on the cited page of a document in the same job.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">React 19</span><span class="meta-chip">TypeScript</span><span class="meta-chip">FastAPI</span><span class="meta-chip">SQLAlchemy</span><span class="meta-chip">PostgreSQL</span><span class="meta-chip">Alembic</span><span class="meta-chip">pypdf</span><span class="meta-chip">ReportLab</span></div>
+        <div class="case-links"><a class="ext-target" href="https://quoteclear-uae-sandesh.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">Open project</a><a class="ext-target" href="https://github.com/sandesh1664/QuoteClear-UAE" target="_blank" rel="noopener">Source</a></div>
+      </div>
+      <div class="case-visual-col" style="order:1">
+        <a class="shot" href="https://quoteclear-uae-sandesh.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">
+          <img src="/screens/quoteclear.png" alt="QuoteClear quotation comparison interface" loading="lazy" width="1348" height="926">
+          <span>VIEW INTERFACE ↗</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Nepal -->
+  <article class="case-detail" id="nepal" data-cat="software">
+    <div class="case">
+      <div class="case-copy">
+        <div class="case-head"><span class="case-index">C—07 / DIGITAL EXPERIENCE</span><h2 class="case-title">Nepal — Beyond Ordinary</h2><span class="status status-live">Live website</span></div>
+        <p class="case-problem">Nepal's tourism web presence is a wall of text — the country deserves better art direction.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>A cinematic Nepal travel experience I designed and built: all <b>seven provinces, 77 district introductions and 109 destination guides</b> with editorial storytelling, photo journals, cultural stories, a Nepali/Sanskrit wordbook and practical travel guides.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p>Editable HTML, CSS and JavaScript with <b>locally bundled media</b> — 225 JPG assets and 14 MP4 files including web editions — plus <b>Three.js</b> for a clearly labelled artistic 3D Himalayan flight alongside real spherical 360° photography. Journey outlines, departure dates, visitor-entered budgets and packing lists run client-side.</p></div>
+          <div class="case-block"><h4>ENGINEERING DETAILS</h4><ul>
+            <li>Asset library ships via <b>SHA-256-verified parts</b> restored by a dependency-free Python script.</li>
+            <li>Keyboard controls and <b>reduced-motion support</b> built in; photographer credits included.</li>
+            <li>No build step, no API keys — served over plain HTTP from static files.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">HTML</span><span class="meta-chip">CSS</span><span class="meta-chip">JavaScript</span><span class="meta-chip">Three.js</span><span class="meta-chip">360° media</span></div>
+        <div class="case-links"><a class="ext-target" href="https://nepal-beyond-ordinary.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">Visit website</a><a class="ext-target" href="https://github.com/sandesh1664/Nepal" target="_blank" rel="noopener">Source</a></div>
+      </div>
+      <div class="case-visual-col">
+        <a class="shot" href="https://nepal-beyond-ordinary.redmugitsolution11.chatgpt.site/" target="_blank" rel="noopener">
+          <img src="/screens/nepal.png" alt="Nepal — Beyond Ordinary travel website interface" loading="lazy" width="1348" height="926">
+          <span>VIEW WEBSITE ↗</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Smart Farmer -->
+  <article class="case-detail" id="smart-farmer" data-cat="iot ai">
+    <div class="case">
+      <div class="case-copy" style="order:2">
+        <div class="case-head"><span class="case-index">C—08 / AGRI-IoT</span><h2 class="case-title">Smart Farmer IoT</h2><span class="status status-dev">NIC project</span></div>
+        <p class="case-problem">Crop advice arrives too late when soil data never leaves the field.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>Built with the Nepal Innovation Center team: I contributed the ML and software that link <b>pH, NPK and humidity sensor readings to crop recommendations</b> for farmers — sensor data in, actionable guidance out.</p></div>
+          <div class="case-block"><h4>ARCHITECTURE</h4><p>IoT sensor nodes reporting soil readings through a <b>Python / FastAPI</b> layer into a <b>Next.js</b> interface; recommendation logic against the collected readings. Sensor fleet and firmware follow the same ESP-class practice as the other hardware work in this index.</p></div>
+          <div class="case-block"><h4>STATUS</h4><ul>
+            <li>Developed as client/team project work — <b>no public repository or demo</b>; documented in the CV.</li>
+            <li>Companion thread to the accident-detection work: same pattern — <b>field sensors → API → model → decision support</b>.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">Python</span><span class="meta-chip">FastAPI</span><span class="meta-chip">Next.js</span><span class="meta-chip">IoT sensors</span><span class="meta-chip">pH · NPK · humidity</span></div>
+        <div class="case-links"><a class="ext-target" href="https://www.linkedin.com/in/sandeshjoshi1664/" target="_blank" rel="noopener">Ask me about it</a></div>
+      </div>
+      <div class="case-visual-col" style="order:1">
+        <div class="minwin" aria-hidden="true">
+          <div class="minwin-bar"><i></i><i></i><i></i><span>FIELD / NODE-07 — SOIL READINGS</span></div>
+          <div class="minwin-body">
+            <small>Live sensor sample · illustrative</small>
+            <strong>Reading → recommendation</strong>
+            <div class="step"><b>pH</b>6.4 — slightly acidic<em class="ok">IN RANGE</em></div>
+            <div class="step"><b>N-P-K</b>84 · 41 · 66 ppm<em class="rev">N LOW</em></div>
+            <div class="step"><b>HUMIDITY</b>38% topsoil<em class="wait">MONITOR</em></div>
+            <div class="step"><b>ADVICE</b>crops fitted to profile<em class="ok">GENERATED</em></div>
+          </div>
+        </div>
+        <p class="sec-note" style="max-width:100%">Interface sketch of the reading→recommendation flow; values illustrative, not live telemetry.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Iris lab -->
+  <article class="case-detail" id="iris-lab" data-cat="ai">
+    <div class="case">
+      <div class="case-copy">
+        <div class="case-head"><span class="case-index">C—09 / ML LAB</span><h2 class="case-title">Iris Model Explorer</h2><span class="status status-live">Browser inference</span></div>
+        <p class="case-problem">Most portfolio ML is a screenshot of a notebook — I wanted the model itself running in the visitor's browser.</p>
+        <div class="case-cols">
+          <div class="case-block"><h4>CONCEPT &amp; ROLE</h4><p>An inspectable scikit-learn logistic-regression model, trained by my script and exported to JSON: adjust four flower measurements and class probabilities are computed <b>locally in your browser</b> — no API, no server, no key.</p></div>
+          <div class="case-block"><h4>METHOD &amp; DECISIONS</h4><ul>
+            <li>Stratified <b>80/20 train/test split (seed 42)</b>; StandardScaler fitted on training data only.</li>
+            <li>Standardization + <b>stable softmax implemented in JavaScript</b>, mirroring the exported coefficients exactly.</li>
+            <li>Holdout accuracy and <b>confusion matrix published on the page</b> — with a plain-language caveat that one small holdout is not production evidence.</li>
+            <li>Model JSON is downloadable; the <b>training script ships with the site</b> so the whole experiment is reproducible.</li>
+          </ul></div>
+        </div>
+        <div class="case-meta"><span class="meta-chip">Python</span><span class="meta-chip">scikit-learn</span><span class="meta-chip">JavaScript</span><span class="meta-chip">Browser inference</span></div>
+        <div class="case-links"><a class="ext-target" href="/iris.html">Open the model explorer</a><a class="dl-target" href="/train_iris.py" download>Training script</a></div>
+      </div>
+      <div class="case-visual-col">
+        <a class="shot" href="/iris.html">
+          <img src="/screens/iris.png" alt="Iris machine-learning model explorer interface" loading="lazy" width="1348" height="926">
+          <span>OPEN MODEL EXPLORER ↗</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<div class="back-top-row">
+  <a class="btn btn-line" href="/">← Back to the portfolio</a>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span id="year">2026</span> SANDESH JOSHI</span>
+    <span class="built">DESIGNED &amp; BUILT BY HAND — HTML / CSS / JS <i>· NO FRAMEWORKS</i></span>
+    <a href="#main">BACK TO TOP ↑</a>
+  </div>
+</footer>
+<script src="/portfolio.js" defer></script>
+</body>
+</html>
